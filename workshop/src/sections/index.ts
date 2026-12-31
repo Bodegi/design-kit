@@ -32,6 +32,7 @@ import { comboboxSection } from './combobox';
 import { colorPickerSection } from './color-picker';
 import { datepickerSection } from './datepicker';
 import { tableSection } from './table';
+import { coverSection } from './cover';
 import { nativePrimitivesSection } from './native-primitives';
 import type { Section } from './section';
 
@@ -69,5 +70,6 @@ export const sections: Section[] = [
   colorPickerSection,
   datepickerSection,
   tableSection,
+  coverSection,
   nativePrimitivesSection,
 ];

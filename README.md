@@ -93,6 +93,7 @@ The kit ships no JavaScript, and where the platform provides a declarative drive
 | Dialog | nothing — `showModal()` / `close()` set `[open]` | the open `dialog.ui-dialog` and its `::backdrop` | `<dialog>` |
 | Popover and Menu | `anchor-name` on the invoker + `position-anchor` on the popover to place it (a `popovertarget` button is not an implicit anchor in shipped Chromium); nothing else when the button opens it | the open `[popover].ui-popover` and the `.ui-menu` inside it | `popovertarget`, or `commandfor` + `command="show-popover" / "toggle-popover" / "hide-popover"` |
 | Accordion and Exclusive Accordion | nothing — `<summary>` toggles `[open]` | `details.ui-accordion[open]`, plus shared radii and dividers in `.ui-accordion-group` | `<details>`, and `<details name>` for one-at-a-time |
+| Cover | nothing — `<summary>` toggles `[open]`; remove `open` to cover it again | the striped label, the `data-when` words, and the hidden body | `<details>` |
 | Tabs | `aria-selected` on the `.ui-tab`, `hidden` on the panel | the selected tab's ink and its indicator edge | — |
 | Press buttons and Tag filters | `aria-pressed` (a tag also accepts `aria-selected`) | the pressed ground per variant and intent, including `aria-pressed="mixed"` | — |
 | Nav, List and Breadcrumb current item | `aria-current` | the current row or crumb's tint and ink | — |

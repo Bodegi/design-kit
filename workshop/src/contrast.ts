@@ -133,6 +133,11 @@ export const PAIRINGS: Pairing[] = [
   /* An image's overlay caption (.ui-image[data-caption="overlay"]) sits on the
      solid scrim band, not on the photograph, so the scrim is the ground. */
   { label: 'Overlay caption on scrim', fg: '--color-text-on-scrim', bg: ['--color-scrim'], threshold: 4.5 },
+
+  /* A cover's label (.ui-cover-label) is written across its stripes, whose
+     lighter band is the hover tint over the muted one. */
+  { label: 'Main text on stripe, surface', fg: '--color-text-main', bg: ['--color-bg-hover', '--color-bg-muted', '--color-bg-surface', '--color-bg-canvas'], threshold: 4.5 },
+  { label: 'Main text on stripe, canvas', fg: '--color-text-main', bg: ['--color-bg-hover', '--color-bg-muted', '--color-bg-canvas'], threshold: 4.5 },
 ];
 
 function title(word: string): string {
