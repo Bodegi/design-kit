@@ -37,6 +37,23 @@ up:
 Line numbers and commit hashes in comments do not hold up and are not used. When two files must
 change together (the `.ui-image` shimmer mirrors `.ui-skeleton`), both say so by name.
 
+## Variant, component, or neither
+
+Settled before anything is written:
+
+- **An existing option already does it:** use that. The workshop shows them all.
+- **Same parts, different look:** a new option on the existing component. A compact card is still a
+  card. `data-intent` is what it means, `data-size` how big it is, `data-variant` its shape or
+  style. They combine, so a small danger button is never a variant of its own.
+- **Different parts or a different job:** a new component. A combination of kit pieces counts: a
+  label with its field and help text is one component, made of the pieces it holds.
+- **Only one place needs it, or only one app ever could:** neither. It stays in the app, built from
+  kit pieces and tokens, until a second place needs it.
+
+When it could be a variant or a component, compare the parts: the same parts make it a variant.
+When it is unclear whether another app could use it, it stays in the app. Changing how an existing
+piece looks or is written reaches every app that uses the kit, so that is the owner's call.
+
 ## Adding a component
 
 1. **Look up the Open UI entry** at open-ui.org. Its part names and states are the anatomy. Where
