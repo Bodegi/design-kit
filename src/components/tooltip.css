@@ -1,7 +1,7 @@
 /* ==========================================================================
    Open UI: Tooltip (.ui-tooltip)
    A supplementary label revealed on hover and on keyboard focus, in two
-   renderings that share one surface and one arrow:
+   renderings that share one surface:
 
    1. The CSS tooltip — a .ui-tooltip wrapper around the trigger and a
       .ui-tooltip-content (role="tooltip") revealed by :hover / :focus-within.
@@ -21,9 +21,7 @@
 
    data-placement (top default | bottom | left | right) positions either one.
    The hint opens on the opposite side when its own has no room, and its arrow
-   turns with it. That needs anchored container queries (Chromium 143), and is
-   gated on them because a flipped hint would otherwise keep an arrow pointing
-   away from its trigger; without them the hint stays on the side it was given.
+   goes with it.
    Engines without hint popovers show nothing for the second rendering — they
    treat the unknown popover value as popover="auto", which stays closed with no
    invoker to open it — so keep the CSS tooltip or a title attribute as the
@@ -32,12 +30,12 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Shared surface and arrow
+   Shared surface, and the CSS tooltip's arrow
 
-   One set of declarations for both renderings, so the two can never drift into
-   two slightly different tooltips. Each rendering adds its own positioning and
-   its own show/hide mechanism below; the placement offsets on the arrow are the
-   same geometry either way, which is why they are written once here.
+   One set of surface declarations for both renderings, so the two can never
+   drift into two slightly different tooltips. Each rendering adds its own
+   positioning and its own show/hide mechanism below. The hint draws its own
+   arrow to the same measurements, because it has to change sides.
    -------------------------------------------------------------------------- */
 
 .ui-tooltip-content,
@@ -59,8 +57,7 @@
 /* Arrow — a rotated square sharing the surface, showing the two edges that
    face the trigger so the tooltip's border stays continuous around the point.
    Top placement is the default. */
-.ui-tooltip-content::after,
-.ui-tooltip[popover="hint"]::after {
+.ui-tooltip-content::after {
   content: "";
   position: absolute;
   width: 8px;
@@ -75,8 +72,7 @@
   border-bottom: 1px solid var(--color-border-strong);
 }
 
-.ui-tooltip[data-placement="bottom"] .ui-tooltip-content::after,
-.ui-tooltip[popover="hint"][data-placement="bottom"]::after {
+.ui-tooltip[data-placement="bottom"] .ui-tooltip-content::after {
   top: auto;
   bottom: 100%;
   margin-top: 0;
@@ -87,8 +83,7 @@
   border-top: 1px solid var(--color-border-strong);
 }
 
-.ui-tooltip[data-placement="left"] .ui-tooltip-content::after,
-.ui-tooltip[popover="hint"][data-placement="left"]::after {
+.ui-tooltip[data-placement="left"] .ui-tooltip-content::after {
   top: 50%;
   left: 100%;
   margin-top: -4px;
@@ -98,8 +93,7 @@
   border-top: 1px solid var(--color-border-strong);
 }
 
-.ui-tooltip[data-placement="right"] .ui-tooltip-content::after,
-.ui-tooltip[popover="hint"][data-placement="right"]::after {
+.ui-tooltip[data-placement="right"] .ui-tooltip-content::after {
   top: 50%;
   left: auto;
   right: 100%;
@@ -197,8 +191,8 @@
    does not make the trigger the hint's anchor in shipped Chromium, so the app
    wires it — `anchor-name: --x` on the trigger, `position-anchor: --x` on the
    hint — otherwise anchor() lands the hint in the top-left corner. anchor()
-   rather than position-area because the four offsets and the arrow share one
-   geometry with the CSS tooltip. Without anchor support the hint keeps the UA's
+   rather than position-area because the four offsets match the CSS tooltip's.
+   Without anchor support the hint keeps the UA's
    viewport-centred placement.
    -------------------------------------------------------------------------- */
 
@@ -301,59 +295,60 @@
   }
 }
 
-/* No room on the given side: the browser swaps the offsets and margins above, and
-   each arrow takes the geometry of the opposite placement. */
-@supports (container-type: anchored) {
-  .ui-tooltip[popover="hint"] {
-    container-type: anchored;
-    position-try-fallbacks: flip-block;
-  }
-  .ui-tooltip[popover="hint"][data-placement="left"],
-  .ui-tooltip[popover="hint"][data-placement="right"] {
-    position-try-fallbacks: flip-inline;
-  }
+/* With no room on the given side the browser swaps the hint's offsets, margins
+   and self-alignment. The alignment does not move the hint, whose far inset is
+   auto; it is there for the arrow to inherit, so the arrow lands on whichever
+   edge faces the trigger. An anchored container query would say the same thing,
+   but Lightning CSS (Vite's minifier) rejects one, failing a consumer's build. */
+.ui-tooltip[popover="hint"] {
+  position-try-fallbacks: flip-block;
+  align-self: end;
+}
+.ui-tooltip[popover="hint"][data-placement="bottom"] {
+  align-self: start;
+}
+.ui-tooltip[popover="hint"][data-placement="left"] {
+  position-try-fallbacks: flip-inline;
+  align-self: auto;
+  justify-self: end;
+}
+.ui-tooltip[popover="hint"][data-placement="right"] {
+  position-try-fallbacks: flip-inline;
+  align-self: auto;
+  justify-self: start;
+}
 
-  @container anchored(fallback: flip-block) {
-    .ui-tooltip[popover="hint"]::after {
-      top: auto;
-      bottom: 100%;
-      margin-top: 0;
-      margin-bottom: -5px;
-      border-width: 1px 0 0 1px;
-      border-style: solid;
-      border-color: var(--color-border-strong);
-    }
-    .ui-tooltip[popover="hint"][data-placement="bottom"]::after {
-      top: 100%;
-      bottom: auto;
-      margin-top: -5px;
-      margin-bottom: 0;
-      border-width: 0 1px 1px 0;
-      border-style: solid;
-      border-color: var(--color-border-strong);
-    }
-  }
-
-  @container anchored(fallback: flip-inline) {
-    .ui-tooltip[popover="hint"][data-placement="left"]::after {
-      left: auto;
-      right: 100%;
-      margin-left: 0;
-      margin-right: -5px;
-      border-width: 0 0 1px 1px;
-      border-style: solid;
-      border-color: var(--color-border-strong);
-    }
-    .ui-tooltip[popover="hint"][data-placement="right"]::after {
-      left: 100%;
-      right: auto;
-      margin-left: -5px;
-      margin-right: 0;
-      border-width: 1px 1px 0 0;
-      border-style: solid;
-      border-color: var(--color-border-strong);
-    }
-  }
+/* The arrow is the CSS tooltip's rotated square bordered all round, since either
+   half can be the outer one. ::after covers the inner half with the surface; it
+   is shallower than the padding, so it never reaches the words. */
+.ui-tooltip[popover="hint"]::before,
+.ui-tooltip[popover="hint"]::after {
+  content: "";
+  position: absolute;
+  background-color: var(--color-bg-elevated);
+  align-self: inherit;
+  justify-self: center;
+}
+.ui-tooltip[popover="hint"]::before {
+  inset: -3px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-border-strong);
+  transform: rotate(45deg);
+}
+.ui-tooltip[popover="hint"]::after {
+  inset: 0;
+  width: 14px;
+  height: 7px;
+}
+.ui-tooltip[popover="hint"]:is([data-placement="left"], [data-placement="right"])::before,
+.ui-tooltip[popover="hint"]:is([data-placement="left"], [data-placement="right"])::after {
+  align-self: center;
+  justify-self: inherit;
+}
+.ui-tooltip[popover="hint"]:is([data-placement="left"], [data-placement="right"])::after {
+  width: 7px;
+  height: 14px;
 }
 
 /* Hover-intent timing. An app may set these on any invoker; .ui-tooltip-trigger
