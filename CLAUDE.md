@@ -42,7 +42,7 @@ Components (`src/components/*.css`) style Open UI anatomy classes (`.ui-btn`, `.
 
 ## Consuming projects
 
-Installed via Git reference, pinned to a release tag (`"design-kit": "github:Bodegi/design-kit#v1.0.0"`). Consumers `@import "design-kit/dist/index.css"` plus one `dist/themes/*.css`, then optionally override color tokens in a later `:root` block. Public API is the token names and `.ui-*` class/anatomy contract; semantic versioning applies from v1.0.0, so renaming either is a major bump.
+Installed via Git reference, pinned to a release tag (`"design-kit": "github:Bodegi/design-kit#vX.Y.Z"`, the consumer filling in the latest release tag). Consumers `@import "design-kit/dist/index.css"` plus one `dist/themes/*.css`, then optionally override color tokens in a later `:root` block. Public API is the token names and `.ui-*` class/anatomy contract; semantic versioning applies from v1.0.0, so renaming either is a major bump.
 
 ## Conventions
 

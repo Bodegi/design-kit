@@ -17,10 +17,12 @@ Install directly in your project via Git reference in `package.json`:
 ```json
 {
   "dependencies": {
-    "design-kit": "github:Bodegi/design-kit#v1.0.0"
+    "design-kit": "github:Bodegi/design-kit#vX.Y.Z"
   }
 }
 ```
+
+Replace `vX.Y.Z` with the [latest release tag](https://github.com/Bodegi/design-kit/releases/latest).
 
 `dist/` is not committed. npm builds it during install by running the kit's `prepare` script, which copies `src/` to `dist/`, so the `design-kit/dist/...` import paths below resolve in the installed package.
 
