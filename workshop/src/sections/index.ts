@@ -22,6 +22,7 @@ import { toastSection } from './toast';
 import { alertSection } from './alert';
 import { noteSection } from './note';
 import { progressSection } from './progress';
+import { activitySection } from './activity';
 import { fileInputSection } from './file-input';
 import { meterSection } from './meter';
 import { skeletonSection } from './skeleton';
@@ -62,6 +63,7 @@ export const sections: Section[] = [
   alertSection,
   noteSection,
   progressSection,
+  activitySection,
   fileInputSection,
   meterSection,
   skeletonSection,

@@ -130,6 +130,10 @@ export const PAIRINGS: Pairing[] = [
   { label: 'Field border on canvas', fg: '--color-border-strong', bg: ['--color-bg-canvas'], threshold: 3 },
   { label: 'Primary UI mark on surface', fg: '--color-primary', bg: ['--color-bg-surface', '--color-bg-canvas'], threshold: 3 },
 
+  /* An activity line taking too long (.ui-activity[data-intent="warning"]) is
+     written in the warning ink, and can sit straight on the canvas. */
+  { label: 'Warning ink on canvas', fg: '--color-warning', bg: ['--color-bg-canvas'], threshold: 4.5 },
+
   /* An image's overlay caption (.ui-image[data-caption="overlay"]) sits on the
      solid scrim band, not on the photograph, so the scrim is the ground. */
   { label: 'Overlay caption on scrim', fg: '--color-text-on-scrim', bg: ['--color-scrim'], threshold: 4.5 },

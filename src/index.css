@@ -31,6 +31,7 @@
 @import "./components/note.css";
 @import "./components/tooltip.css";
 @import "./components/progress.css";
+@import "./components/activity.css";
 @import "./components/file.css";
 @import "./components/meter.css";
 @import "./components/skeleton.css";
