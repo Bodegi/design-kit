@@ -34,6 +34,7 @@ import { colorPickerSection } from './color-picker';
 import { datepickerSection } from './datepicker';
 import { tableSection } from './table';
 import { coverSection } from './cover';
+import { scrollbarsSection } from './scrollbars';
 import { nativePrimitivesSection } from './native-primitives';
 import type { Section } from './section';
 
@@ -73,5 +74,6 @@ export const sections: Section[] = [
   datepickerSection,
   tableSection,
   coverSection,
+  scrollbarsSection,
   nativePrimitivesSection,
 ];

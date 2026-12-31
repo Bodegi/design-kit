@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Scrollbars (.ui-scrollbars)
+   Opt-in: an app puts the class on <html>, or on one region, and every
+   scrolling area inside gets a thin bar in the theme's ink on a clear track.
+   The thumb is always there, faint, so a reader can see there is more; it
+   strengthens while the pointer is over its area. Without the class the
+   browser's own scrollbars are untouched.
+
+   The selectors carry no specificity, so a component that sets its own
+   scrollbar (.ui-carousel-track hides its) keeps it. Descendants are matched
+   because scrollbar-width is not inherited. At rest the thumb is
+   --color-border-strong, which the contrast gate holds to 3:1.
+
+   scrollbar-color and scrollbar-width are standard properties (Chromium 121,
+   Firefox 64); an engine without them shows its default bar.
+   ========================================================================== */
+
+:where(.ui-scrollbars, .ui-scrollbars *) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+:where(.ui-scrollbars:hover, .ui-scrollbars :hover) {
+  scrollbar-color: var(--color-text-dim) transparent;
+}
