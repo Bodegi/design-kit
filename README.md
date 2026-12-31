@@ -110,7 +110,7 @@ The kit ships no JavaScript, and where the platform provides a declarative drive
 | Toast | add and remove `.ui-toast`; `data-state="closing"` before removal | the corner stack, the entrance, and the exit | — |
 | Alert dismiss | remove the element | the standing message block and its `.ui-alert-close` | — |
 | Richer Text | `aria-pressed` on toolbar buttons; `aria-invalid` or `data-state="error"` on the field | the field chrome, the toolbar rail, and the error ring | — |
-| Tooltip | on the hint path, `anchor-name` on the trigger + `position-anchor` on the hint to place it (`interestfor` is not an implicit anchor in shipped Chromium); `aria-describedby` once on the CSS-tooltip path | the shared tooltip surface, arrow, and `data-placement` | `interestfor` on the trigger + `popover="hint"` on the target (Chromium); the CSS `:hover` / `:focus-within` tooltip everywhere else |
+| Tooltip | on the hint path, `anchor-name` on the trigger + `position-anchor` on the hint to place it (`interestfor` is not an implicit anchor in shipped Chromium); `aria-describedby` once on the CSS-tooltip path | the shared tooltip surface, arrow, and `data-placement`; a hint with no room on its side opens on the opposite one | `interestfor` on the trigger + `popover="hint"` on the target (Chromium); the CSS `:hover` / `:focus-within` tooltip everywhere else |
 
 ---
 

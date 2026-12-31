@@ -20,6 +20,10 @@
       since 142).
 
    data-placement (top default | bottom | left | right) positions either one.
+   The hint opens on the opposite side when its own has no room, and its arrow
+   turns with it. That needs anchored container queries (Chromium 143), and is
+   gated on them because a flipped hint would otherwise keep an arrow pointing
+   away from its trigger; without them the hint stays on the side it was given.
    Engines without hint popovers show nothing for the second rendering — they
    treat the unknown popover value as popover="auto", which stays closed with no
    invoker to open it — so keep the CSS tooltip or a title attribute as the
@@ -293,6 +297,61 @@
   @starting-style {
     .ui-tooltip[popover="hint"][data-placement="right"]:popover-open {
       translate: -4px -50%;
+    }
+  }
+}
+
+/* No room on the given side: the browser swaps the offsets and margins above, and
+   each arrow takes the geometry of the opposite placement. */
+@supports (container-type: anchored) {
+  .ui-tooltip[popover="hint"] {
+    container-type: anchored;
+    position-try-fallbacks: flip-block;
+  }
+  .ui-tooltip[popover="hint"][data-placement="left"],
+  .ui-tooltip[popover="hint"][data-placement="right"] {
+    position-try-fallbacks: flip-inline;
+  }
+
+  @container anchored(fallback: flip-block) {
+    .ui-tooltip[popover="hint"]::after {
+      top: auto;
+      bottom: 100%;
+      margin-top: 0;
+      margin-bottom: -5px;
+      border-width: 1px 0 0 1px;
+      border-style: solid;
+      border-color: var(--color-border-strong);
+    }
+    .ui-tooltip[popover="hint"][data-placement="bottom"]::after {
+      top: 100%;
+      bottom: auto;
+      margin-top: -5px;
+      margin-bottom: 0;
+      border-width: 0 1px 1px 0;
+      border-style: solid;
+      border-color: var(--color-border-strong);
+    }
+  }
+
+  @container anchored(fallback: flip-inline) {
+    .ui-tooltip[popover="hint"][data-placement="left"]::after {
+      left: auto;
+      right: 100%;
+      margin-left: 0;
+      margin-right: -5px;
+      border-width: 0 0 1px 1px;
+      border-style: solid;
+      border-color: var(--color-border-strong);
+    }
+    .ui-tooltip[popover="hint"][data-placement="right"]::after {
+      left: 100%;
+      right: auto;
+      margin-left: -5px;
+      margin-right: 0;
+      border-width: 1px 1px 0 0;
+      border-style: solid;
+      border-color: var(--color-border-strong);
     }
   }
 }

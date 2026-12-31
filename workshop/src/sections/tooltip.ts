@@ -77,7 +77,7 @@ export const tooltipSection: Section = {
           <button class="ui-btn ui-tooltip-trigger" data-variant="outline" interestfor="ws-hint-right" style="anchor-name: --ws-hint-right">Right</button>
           <div class="ui-tooltip" popover="hint" id="ws-hint-right" data-placement="right" style="position-anchor: --ws-hint-right">Anchored to the right</div>
         </div>
-        <p class="ws-section-desc" style="margin-top: var(--space-3);">Hover, or tab to a button, and the hint appears after <code>interest-delay-start</code> (0.35s from <code>.ui-tooltip-trigger</code>); Escape or a click outside dismisses it. Chromium and Edge only — <code>popover="hint"</code> since 133, <code>interestfor</code> since 142. Firefox and Safari render nothing here, which is why the four buttons above still carry the CSS tooltip.</p>
+        <p class="ws-section-desc" style="margin-top: var(--space-3);">Hover, or tab to a button, and the hint appears after <code>interest-delay-start</code> (0.35s from <code>.ui-tooltip-trigger</code>); Escape or a click outside dismisses it. With no room on its side it opens on the opposite one: scroll until these buttons touch the top of the window and hover Top. Chromium and Edge only — <code>popover="hint"</code> since 133, <code>interestfor</code> since 142, the change of side since 143. Firefox and Safari render nothing here, which is why the four buttons above still carry the CSS tooltip.</p>
       </div>
     </section>`,
 };
