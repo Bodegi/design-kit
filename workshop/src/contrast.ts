@@ -134,6 +134,19 @@ export const PAIRINGS: Pairing[] = [
      solid scrim band, not on the photograph, so the scrim is the ground. */
   { label: 'Overlay caption on scrim', fg: '--color-text-on-scrim', bg: ['--color-scrim'], threshold: 4.5 },
 
+  /* A note waiting on an answer (.ui-note[data-variant="ask"]) tints its ground,
+     and carries body text, an error line and ghost button labels in the intent
+     inks there. */
+  ...[['surface', ['--color-bg-surface', '--color-bg-canvas']], ['canvas', ['--color-bg-canvas']]].flatMap(([ground, layers]) => [
+    { label: `Main text on muted, ${ground}`, fg: '--color-text-main', bg: ['--color-bg-muted', ...layers], threshold: 4.5 },
+    ...INTENTS.map((intent) => ({
+      label: `${title(intent)} ink on muted, ${ground}`,
+      fg: `--color-${intent}`,
+      bg: ['--color-bg-muted', ...layers],
+      threshold: 4.5,
+    })),
+  ]),
+
   /* A cover's label (.ui-cover-label) is written across its stripes, whose
      lighter band is the hover tint over the muted one. */
   { label: 'Main text on stripe, surface', fg: '--color-text-main', bg: ['--color-bg-hover', '--color-bg-muted', '--color-bg-surface', '--color-bg-canvas'], threshold: 4.5 },

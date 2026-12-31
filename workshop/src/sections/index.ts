@@ -20,6 +20,7 @@ import { avatarsSection } from './avatars';
 import { tagsSection } from './tags';
 import { toastSection } from './toast';
 import { alertSection } from './alert';
+import { noteSection } from './note';
 import { progressSection } from './progress';
 import { fileInputSection } from './file-input';
 import { meterSection } from './meter';
@@ -58,6 +59,7 @@ export const sections: Section[] = [
   tagsSection,
   toastSection,
   alertSection,
+  noteSection,
   progressSection,
   fileInputSection,
   meterSection,
