@@ -1,5 +1,5 @@
 import type { Section } from './section';
-import { copyControls } from './shared';
+import { copyControls, svg } from './shared';
 
 const BUTTON_VARIANTS = ['solid', 'outline', 'ghost'] as const;
 
@@ -116,5 +116,36 @@ export const buttonsSection: Section = {
           </div>
         </div>
       </div>
+
+      <div class="ws-preview-block" id="ws-btn-busy">
+        <div class="ws-preview-header">
+          <span class="ws-preview-title">Working (aria-busy) — press one; each runs for three seconds</span>
+          ${copyControls('<button class="ui-btn" type="button" data-intent="primary" aria-busy="true" aria-disabled="true">Send</button>')}
+        </div>
+        <div class="ws-preview-canvas">
+          <button class="ui-btn" type="button" data-intent="primary" aria-busy="true" aria-disabled="true">Send</button>
+          <button class="ui-btn" type="button">Neutral</button>
+          <button class="ui-btn" type="button" data-variant="outline" data-intent="danger">Outline</button>
+          <button class="ui-btn" type="button" data-variant="ghost">Ghost</button>
+          <button class="ui-btn" type="button" data-size="sm" data-intent="primary">Small</button>
+          <button class="ui-btn" type="button" data-size="icon" aria-label="Refresh">${svg('<path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>')}</button>
+          <button class="ui-btn" type="button" data-intent="primary" aria-busy="true" disabled>Busy and disabled</button>
+        </div>
+      </div>
     </section>`,
+
+  // Demo wiring: a press is taken once, and further ones ignored until it ends.
+  wire(root) {
+    root.querySelectorAll<HTMLButtonElement>('#ws-btn-busy .ws-preview-canvas .ui-btn:not([aria-busy])').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.getAttribute('aria-busy') === 'true') return;
+        btn.setAttribute('aria-busy', 'true');
+        btn.setAttribute('aria-disabled', 'true');
+        setTimeout(() => {
+          btn.removeAttribute('aria-busy');
+          btn.removeAttribute('aria-disabled');
+        }, 3000);
+      });
+    });
+  },
 };

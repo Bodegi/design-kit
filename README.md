@@ -96,6 +96,7 @@ The kit ships no JavaScript, and where the platform provides a declarative drive
 | Cover | nothing — `<summary>` toggles `[open]`; remove `open` to cover it again | the striped label, the `data-when` words, and the hidden body | `<details>` |
 | Tabs | `aria-selected` on the `.ui-tab`, `hidden` on the panel | the selected tab's ink and its indicator edge | — |
 | Press buttons and Tag filters | `aria-pressed` (a tag also accepts `aria-selected`) | the pressed ground per variant and intent, including `aria-pressed="mixed"` | — |
+| Working button | `aria-busy="true"` while the press is running, with `aria-disabled="true"` if it ignores another | the mark sweeping along its bottom edge | — |
 | Nav, List and Breadcrumb current item | `aria-current` | the current row or crumb's tint and ink | — |
 | Table sort and selection | `aria-sort` on the `th`, `aria-selected` on the `tr` | the sort indicator direction and the selected row's tint | — |
 | Combobox | `aria-expanded` on the input, `data-active` and `aria-selected` on options; `data-state="error"` or `aria-invalid` for the error ring | the chevron flip, the active-descendant highlight, the chosen option's check | `[popover]` on the listbox — Escape and light-dismiss are the UA's |

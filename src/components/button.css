@@ -272,6 +272,47 @@
   --_btn-glow: inset 3px 0 0 var(--_btn-ink);
 }
 
+/* --- Working (aria-busy) --------------------------------------------------
+   aria-busy="true" says the press was taken and is still running: a mark sweeps
+   along the bottom edge in the label's own ink, and the label stays readable
+   and the button its own size. The sweep is progress.css's indeterminate one,
+   repeated here because a @keyframes name is global.
+
+   It only shows the state. The app ignores further presses, and marks the
+   button aria-disabled="true" while it does: the disabled attribute works too,
+   but takes the focus away from someone who pressed it by keyboard. A disabled
+   button that is busy keeps its full strength, since it isn't unavailable.
+
+   The mark is an ::after, so an <input class="ui-btn"> can't show it.
+   ------------------------------------------------------------------------ */
+.ui-btn[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+}
+
+.ui-btn[aria-busy="true"]:disabled {
+  opacity: 1;
+}
+
+.ui-btn[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--space-2);
+  bottom: 3px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, currentColor 25%, transparent);
+  background-image: linear-gradient(90deg, transparent, currentColor, transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: ui-btn-busy 1.2s infinite linear;
+}
+
+@keyframes ui-btn-busy {
+  from { background-position: -40% 0; }
+  to   { background-position: 140% 0; }
+}
+
 /* --- Button Group --- */
 .ui-btn-group {
   display: inline-flex;
@@ -329,6 +370,12 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-btn {
     transition: none;
+  }
+
+  /* Held part way along, in solid ink. */
+  .ui-btn[aria-busy="true"]::after {
+    animation: none;
+    background-image: linear-gradient(currentColor, currentColor);
   }
 
   .ui-btn[data-intent]:not([data-variant="outline"]):not([data-variant="ghost"]),
