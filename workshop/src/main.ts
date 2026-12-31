@@ -14,7 +14,13 @@ import { renderPalette } from './palette';
 type Tab = 'tokens' | 'components' | 'icons' | 'palette';
 let currentTab: Tab = 'tokens';
 
+// Injected from the kit's package.json version by Vite (see vite.config.ts).
+declare const __APP_VERSION__: string;
+
 document.addEventListener('DOMContentLoaded', () => {
+  const badge = document.querySelector('.ws-badge');
+  if (badge) badge.textContent = `v${__APP_VERSION__}`;
+
   const themeSelect = document.getElementById('theme-select') as HTMLSelectElement | null;
   const contentRoot = document.getElementById('ws-content-root');
   const tabButtons = document.querySelectorAll<HTMLButtonElement>('.ws-tab-btn');
